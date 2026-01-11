@@ -374,7 +374,7 @@ checksum = "835a3dc7d1ec9e75e2b5fb4ba75396837112d2060b03f7d43bc1897c7f7211da"
 name = "firewall"
 version = "0.1.0"
 dependencies = [
- "solana-program",
+ "trezoa-program",
  "thiserror",
 ]
 
@@ -944,7 +944,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a507befe795404456341dfab10cef66ead4c041f62b8b11bbb92bffe5d0953e0"
 
 [[package]]
-name = "solana-frozen-abi"
+name = "trezoa-frozen-abi"
 version = "1.14.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e4c9bd447306d3570dcfa1e98979c225f51f3038b2c9ffe52bd51f081563e2cd"
@@ -972,13 +972,13 @@ dependencies = [
  "serde_derive",
  "serde_json",
  "sha2 0.10.6",
- "solana-frozen-abi-macro",
+ "trezoa-frozen-abi-macro",
  "subtle",
  "thiserror",
 ]
 
 [[package]]
-name = "solana-frozen-abi-macro"
+name = "trezoa-frozen-abi-macro"
 version = "1.14.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7cafdbf70e3aa89f5e88800c06dbe1cf70dc67c78a999cceecaae2e86e513db7"
@@ -990,7 +990,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-program"
+name = "trezoa-program"
 version = "1.14.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "defde8446b7cefd7bcd01c1a542c21820f41e6ff67f6fd4cd25c320c8a929fc9"
@@ -1029,9 +1029,9 @@ dependencies = [
  "serde_json",
  "sha2 0.10.6",
  "sha3",
- "solana-frozen-abi",
- "solana-frozen-abi-macro",
- "solana-sdk-macro",
+ "trezoa-frozen-abi",
+ "trezoa-frozen-abi-macro",
+ "trezoa-sdk-macro",
  "thiserror",
  "tiny-bip39",
  "wasm-bindgen",
@@ -1039,7 +1039,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-sdk-macro"
+name = "trezoa-sdk-macro"
 version = "1.14.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4fb075176d8c60667db5a7cbb5531521a3b86d488b97320b0257f9e75fff1ec6"
@@ -1086,11 +1086,11 @@ version = "1.0.37"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "10deb33631e3c9018b9baf9dcbbc4f737320d2b576bac10f6aefa048fa407e3e"
 dependencies = [
- "thiserror-impl",
+ "thiserror-itpl",
 ]
 
 [[package]]
-name = "thiserror-impl"
+name = "thiserror-itpl"
 version = "1.0.37"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "982d17546b47146b28f7c22e3d08465f6b8903d0ea13c1660d9d84a6e7adcdbb"

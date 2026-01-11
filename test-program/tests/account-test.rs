@@ -1,12 +1,12 @@
 #![cfg(feature = "test-bpf")]
 
-use solana_program_test::*;
-use solana_sdk::{instruction::InstructionError, signer::Signer, transaction::TransactionError};
+use trezoa_program_test::*;
+use trezoa_sdk::{instruction::InstructionError, signer::Signer, transaction::TransactionError};
 use test_program;
-use solana_program_test::ProgramTest;
+use trezoa_program_test::ProgramTest;
 
 mod account_test {
-    use solana_program::instruction::Instruction;
+    use trezoa_program::instruction::Instruction;
     use super::*;
 
     async fn context() -> ProgramTestContext {

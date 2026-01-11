@@ -1,8 +1,8 @@
 use crate::error::AccountsError;
-use solana_program::program_memory::sol_memcmp;
-use solana_program::pubkey::{Pubkey, PUBKEY_BYTES};
+use trezoa_program::program_memory::sol_memcmp;
+use trezoa_program::pubkey::{Pubkey, PUBKEY_BYTES};
 
-/// Checks Pubkeys for equality, uses a faster memcmp from solana
+/// Checks Pubkeys for equality, uses a faster memcmp from trezoa
 pub fn assert_key_equal(a: &Pubkey, b: &Pubkey) -> Result<(), AccountsError> {
     if sol_memcmp(a.as_ref(), b.as_ref(), PUBKEY_BYTES) != 0 {
         return Err(AccountsError::KeyMismatch);

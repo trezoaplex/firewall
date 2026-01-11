@@ -45,7 +45,7 @@ pub fn derive_error(input: TokenStream) -> TokenStream {
     };
 
     let add_method = quote! {
-        impl #name {
+        itpl #name {
             #[inline]
             #[allow(trivial_numeric_casts)]
             fn to_u32(&self) -> u32 {
@@ -58,8 +58,8 @@ pub fn derive_error(input: TokenStream) -> TokenStream {
 
         #add_method
 
-        use solana_program::program_error::ProgramError;
-        impl Into<ProgramError> for #name {
+        use trezoa_program::program_error::ProgramError;
+        itpl Into<ProgramError> for #name {
             fn into(self) -> ProgramError {
                 ProgramError::Custom(self.to_u32() as u32)
             }

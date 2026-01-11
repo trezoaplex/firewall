@@ -1,5 +1,5 @@
-use solana_address_lookup_table_program;
-use solana_program::pubkey::Pubkey;
+use trezoa_address_lookup_table_program;
+use trezoa_program::pubkey::Pubkey;
 
 #[derive(Default)]
 pub struct Constraints<'action> {
@@ -14,7 +14,7 @@ pub struct Constraints<'action> {
     pub first_byte_must_be: Option<u8>,
 }
 
-impl<'action> Constraints<'action> {
+itpl<'action> Constraints<'action> {
     pub fn new() -> Self {
         Constraints::default()
     }
@@ -87,7 +87,7 @@ impl<'action> Constraints<'action> {
         Constraints {
             seeds: None,
             program_id: None,
-            key_equals: Some(solana_program::system_program::id()),
+            key_equals: Some(trezoa_program::system_program::id()),
             writable: false,
             signer: false,
             program: true,
@@ -101,7 +101,7 @@ impl<'action> Constraints<'action> {
         Constraints {
             seeds: None,
             program_id: None,
-            key_equals: Some(solana_program::sysvar::rent::id()),
+            key_equals: Some(trezoa_program::sysvar::rent::id()),
             writable: false,
             signer: false,
             program: true,
@@ -115,7 +115,7 @@ impl<'action> Constraints<'action> {
         Constraints {
             seeds: None,
             program_id: None,
-            key_equals: Some(solana_address_lookup_table_program::id()),
+            key_equals: Some(trezoa_address_lookup_table_program::id()),
             writable: false,
             signer: false,
             program: true,
@@ -172,7 +172,7 @@ impl<'action> Constraints<'action> {
 mod tests {
     
     use crate::Constraints;
-    use solana_program::pubkey::Pubkey;
+    use trezoa_program::pubkey::Pubkey;
 
     #[test]
     fn setup_works() {

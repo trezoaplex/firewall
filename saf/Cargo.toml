@@ -6,8 +6,8 @@ edition = "2021"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-solana-program = ">=1.10.39"
-solana-address-lookup-table-program = ">=1.10.39"
+trezoa-program = ">=1.10.39"
+trezoa-address-lookup-table-program = ">=1.10.39"
 thiserror = "1.0.37"
 saf-macros = { path = "../saf-macros" }
 

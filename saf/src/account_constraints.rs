@@ -6,7 +6,7 @@ pub trait AccountConstraints {
     fn validate_constraint(&mut self) -> Result<(), AccountsError>;
 }
 
-impl<'entry, 'action> AccountConstraints for AccountInfoContext<'entry, 'action> {
+itpl<'entry, 'action> AccountConstraints for AccountInfoContext<'entry, 'action> {
     fn validate_constraint(&mut self) -> Result<(), AccountsError> {
         if self.constraints.program && !self.info.executable {
             return Err(AccountsError::ValidationError(format!(

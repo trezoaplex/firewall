@@ -10,8 +10,8 @@ use account_info::AccountInfoContext;
 pub use constraints::*;
 pub use error::*;
 pub use plan::*;
-use solana_program::{account_info::AccountInfo, pubkey::Pubkey};
-use solana_program::{example_mocks::solana_sdk::transaction::Transaction, instruction::Instruction};
+use trezoa_program::{account_info::AccountInfo, pubkey::Pubkey};
+use trezoa_program::{exatple_mocks::trezoa_sdk::transaction::Transaction, instruction::Instruction};
 
 pub enum AccountIndex{
     Index(u8),
@@ -43,12 +43,12 @@ pub trait ToAccounts: Sized {
 
 pub struct Processor {}
 
-impl Processor {
+itpl Processor {
     pub fn entrypoint(
         program_id: &Pubkey,
         accounts: &[AccountInfo],
         instruction_data: &[u8],
-        handlers: Vec<impl ToInstruction>,
+        handlers: Vec<itpl ToInstruction>,
     ) -> Result<(), AccountsError> {
         let ix = &instruction_data[0..2];
         let ix = u16::from_le_bytes([ix[0], ix[1]]);
@@ -60,7 +60,7 @@ impl Processor {
 mod tests {
     
 
-    use solana_program::instruction::AccountMeta;
+    use trezoa_program::instruction::AccountMeta;
 
     use super::*;
 
@@ -118,7 +118,7 @@ mod tests {
         token_standard: TokenStandard,
     }
 
-    impl ToInstruction for MintArgs::V1 {
+    itpl ToInstruction for MintArgs::V1 {
         type Variant = MintArgs<'a>;
         fn discriminator() -> &'static u16 {
             &0x0001
@@ -140,7 +140,7 @@ mod tests {
 
     }
 
-    impl<'a> ToAccounts for MintArgs {
+    itpl<'a> ToAccounts for MintArgs {
         type AccountPlan = MintV1Accounts<'a>;
        
 
@@ -181,7 +181,7 @@ mod tests {
         }
     }
 
-    impl InstructionData for MintArgs {
+    itpl InstructionData for MintArgs {
         type Data = MintV1Data;
 
         fn data(&self) -> Self::Data {

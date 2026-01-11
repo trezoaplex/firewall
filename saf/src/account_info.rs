@@ -1,12 +1,12 @@
 use crate::Constraints;
-use solana_program::account_info::AccountInfo;
+use trezoa_program::account_info::AccountInfo;
 
-use solana_program::program::invoke_signed;
-use solana_program::program_error::ProgramError;
-use solana_program::pubkey::Pubkey;
-use solana_program::rent::Rent;
-use solana_program::system_instruction;
-use solana_program::sysvar::Sysvar;
+use trezoa_program::program::invoke_signed;
+use trezoa_program::program_error::ProgramError;
+use trezoa_program::pubkey::Pubkey;
+use trezoa_program::rent::Rent;
+use trezoa_program::system_instruction;
+use trezoa_program::sysvar::Sysvar;
 use std::borrow::BorrowMut;
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -18,7 +18,7 @@ pub struct AccountInfoContext<'entry, 'action> {
     pub constraints: Constraints<'action>,
 }
 
-impl<'entry, 'action> AccountInfoContext<'entry, 'action> {
+itpl<'entry, 'action> AccountInfoContext<'entry, 'action> {
     pub fn mut_data(&'entry mut self) -> &'entry mut Rc<RefCell<&'entry mut [u8]>> {
         let info = self.info.borrow_mut();
         info.data.borrow_mut()
